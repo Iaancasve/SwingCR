@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro y Horario de Actividades</title>
+    <link rel="stylesheet" href="src/style.css"> 
+</head>
+<body>
+
+    <form id="registroActividad">
+    <h2>Registrar Nueva Actividad / Clase</h2>
+    
+    <div class="form-group">
+        <label for="tipo_evento">Tipo de Evento:</label>
+        <select id="tipo_evento" name="tipo_evento" required>
+            <option value="" disabled selected>Selecciona</option>
+            <option value="Clase">Clase</option>
+            <option value="Actividad">Actividad</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="nombre_actividad">Nombre del Evento:</label>
+        <input type="text" id="nombre_actividad" name="nombre_actividad" required>
+    </div>
+
+    <div class="form-group">
+    <label for="fecha_hora">Día y Hora de Inicio:</label>
+    <input type="datetime-local" id="fecha_hora" name="fecha_hora" min="2025-10-10T20:00" max="2025-10-12T20:00" required>
+    </div>
+    
+    <div class="form-group availability-check">
+        <p>Selecciona día y hora para verificar disponibilidad.</p>
+        <div id="ubicacion_disponible">
+            </div>
+    </div>
+    
+    <div class="form-group common-fields" style="display:none;">
+        <label for="profesores">Profesores/as implicados/as:</label>
+        <input type="text" id="profesores" name="profesores" placeholder="Ej: Dani y Ross">
+        
+        <fieldset>
+            <legend>Estilo(s):</legend>
+            <input type="checkbox" id="lindy" name="estilo" value="Lindy Hop"><label for="lindy">Lindy Hop</label>
+            <input type="checkbox" id="shag" name="estilo" value="Shag"><label for="shag">Shag</label>
+            <input type="checkbox" id="solo_jazz" name="estilo" value="Solo Jazz"><label for="solo_jazz">Solo Jazz</label>
+        </fieldset>
+        
+        <label for="descripcion">Descripción y Notas:</label>
+        <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+    </div>
+
+    <div id="clase_fields" style="display:none;">
+        <div class="form-group">
+            <label for="nivel">Nivel:</label>
+            <select id="nivel" name="nivel">
+                <option value="Básico">Básico</option>
+                <option value="Intermedio">Intermedio</option>
+                <option value="Avanzado">Avanzado</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="actividad_fields" style="display:none;">
+        <div class="form-group">
+            <label for="subtipo_actividad">Tipo de Actividad:</label>
+            <select id="subtipo_actividad" name="subtipo_actividad">
+                <option value="Taster">Taster</option>
+                <option value="Social">Social</option>
+                <option value="Concierto">Concierto</option>
+                <option value="Mix & Match">Mix & Match</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <input type="checkbox" id="banda" name="banda" value="si">
+            <label for="banda">¿Toca banda en directo?</label>
+        </div>
+    </div>
+    
+    <button type="submit" id="submit_button" disabled>Guardar Evento</button>
+</form>
+
+<hr>
+<div id="infoModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <h3 id="modal_nombre"></h3>
+        <p><strong>Tipo:</strong> <span id="modal_tipo"></span></p>
+        <p><strong>Ubicación:</strong> <span id="modal_ubicacion"></span></p>
+        <p><strong>Día y Hora:</strong> <span id="modal_fecha"></span></p>
+        <hr>
+        <div id="modal_detalles"></div>
+    </div>
+</div>
+    
+<hr>
+
+<h1>Horarios Party Pass</h1>
+
+<button id="clear_storage_button" onclick="resetEvents()" style="margin-bottom: 20px;">
+     Borrar Horario Completo
+</button>
+
+<table id="tablaHorarios">
+    <thead>
+        <tr>
+            <th class="dia">DÍA</th> 
+            <th class="hora">HORA</th> 
+            <th class="actividad">Actividad</th>
+            <th class="ubicacion">Ubicación</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr data-dia="viernes">
+            <td rowspan="4" class="dia-encabezado">VIERNES<br>10</td>
+            <td class="hora" data-rango="20:00-21:00">20:00 - 21:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        <tr data-dia="viernes">
+            <td class="hora" data-rango="21:00-22:00">21:00 - 22:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        <tr data-dia="viernes">
+            <td class="hora" data-rango="22:00-23:00">22:00 - 23:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        <tr data-dia="viernes">
+            <td class="hora" data-rango="23:00-00:00">23:00 - 00:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+
+        <tr data-dia="sabado">
+            <td rowspan="4" class="dia-encabezado">SÁBADO<br>11</td>
+            <td class="hora" data-rango="17:00-19:00">17:00 - 19:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        <tr data-dia="sabado">
+            <td class="hora" data-rango="19:00-21:00">19:00 - 21:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        <tr data-dia="sabado">
+            <td class="hora" data-rango="21:00-23:00">21:00 - 23:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        <tr data-dia="sabado">
+            <td class="hora" data-rango="23:00-00:00">23:00 - 00:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        
+        <tr data-dia="domingo">
+            <td rowspan="4" class="dia-encabezado">DOMINGO<br>12</td>
+            <td class="hora" data-rango="16:00-17:00">16:00 - 17:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        <tr data-dia="domingo">
+            <td class="hora" data-rango="17:00-18:00">17:00 - 18:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        <tr data-dia="domingo">
+            <td class="hora" data-rango="18:00-19:00">18:00 - 19:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+        <tr data-dia="domingo">
+            <td class="hora" data-rango="19:00-20:00">19:00 - 20:00</td>
+            <td class="actividad-celda drop-target"></td>
+            <td class="ubicacion-celda drop-target"></td>
+        </tr>
+    </tbody>
+</table>
+
+<script src="src/main.js"></script>
+</body>
+</html>

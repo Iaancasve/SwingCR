@@ -1,0 +1,206 @@
+/* Estilos generales */
+body {
+    font-family: 'Arial', sans-serif;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+/* Estilos del Formulario */
+#registroActividad {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #4a4a4a;
+}
+
+input[type="text"], input[type="datetime-local"], select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Incluye padding y border en el width total */
+}
+
+fieldset {
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+legend {
+    font-weight: bold;
+    color: #666;
+}
+
+button[type="submit"] {
+    background-color: #ff8c00; /* Color naranja distintivo */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #e07b00;
+}
+
+/* Estilo para el botón de borrar (Nuevo) */
+#clear_storage_button {
+    display: block;
+    margin: 20px auto;
+    background-color: #d32f2f; /* Rojo de peligro */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#clear_storage_button:hover {
+    background-color: #9a0007;
+}
+
+/* Estilos de la Tabla de Horarios */
+#tablaHorarios {
+    width: 90%;
+    margin: 40px auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    vertical-align: top;
+    font-size: 0.9em;
+}
+
+thead th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    color: #333;
+}
+
+.dia, .hora, .actividad, .ubicacion {
+    text-align: left;
+}
+
+/* Estilos de las columnas especiales */
+.dia-encabezado {
+    background-color: #ffe0b2; /* Color de fondo para el día */
+    font-weight: bold;
+    text-align: center;
+    width: 10%;
+    color: #8d6e63; /* Color oscuro similar al de la imagen */
+}
+
+.hora {
+    background-color: #f7f7f7;
+    font-weight: bold;
+    width: 15%;
+}
+
+.actividad-celda {
+    background-color: #fff3e0; /* Color de fondo claro para actividad */
+}
+
+.ubicacion-celda {
+    background-color: #e0f2f1; /* Color de fondo claro para ubicación */
+    color: #00796b; /* Color verde para ubicación */
+    font-style: italic;
+}
+
+/* Estilo para el elemento arrastrable (la actividad dentro de la celda) */
+.draggable-activity {
+    cursor: pointer; /* Cambiamos a pointer para indicar que es clickeable (modal) */
+    padding: 8px;
+    margin: -8px; /* Ajuste para llenar mejor la celda */
+    background-color: #ffe599; /* Fondo claro para el elemento arrastrado */
+    border: 1px solid #f9d77c;
+    border-radius: 4px;
+    user-select: none; /* Evita selección de texto al arrastrar */
+    display: block;
+}
+
+/* Estilo cuando un elemento está siendo arrastrado */
+.is-dragging {
+    opacity: 0.4;
+    border: 2px dashed #ff8c00;
+}
+
+/* Estilo para la zona de destino cuando un elemento se acerca */
+.drop-target {
+    min-height: 50px; /* Asegura que la celda tiene espacio para soltar */
+}
+
+.drag-over {
+    background-color: #a0d8b3 !important; /* Verde claro para indicar que se puede soltar */
+    border: 2px dashed #00796b;
+}
+
+/* Mensajes de disponibilidad */
+.error { color: #d32f2f; font-weight: bold; }
+.success { color: #388e3c; font-weight: bold; }
+
+/* -------------------- MODAL -------------------- */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed; 
+    z-index: 100; /* Lo pone encima de todo */
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.6); /* Fondo semi-transparente */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; /* 10% desde arriba y centrado */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; 
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}
